@@ -1,15 +1,15 @@
 # 配置
 ## 服务
-host：118.25.72.194
-port：22
-user：root
-password：!@#950327
+- host：118.25.72.194
+- port：22
+- user：root
+- password：!@#950327
 
 ## 数据库
-账户：root
-密码：Root!2018
+- 账户：root
+- 密码：Root!2018
 
-表结构：
+### 表结构：
 ```
 create table  if not exists user (
   id int(11) not null auto_increment comment 'ID',
