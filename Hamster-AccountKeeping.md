@@ -10,7 +10,8 @@ password：!@#950327
 密码：Root!2018
 
 表结构：
-`create table  if not exists user (
+```
+create table  if not exists user (
   id int(11) not null auto_increment comment 'ID',
   loginname varchar(20) comment '登录名',
   name varchar(20) comment '用户名',
@@ -35,4 +36,4 @@ create table if not exists userpermission (
   permissionId int(11) not null comment 'PermissionID',
   primary key(id)
 )engine=innodb default charset=utf8mb4 comment '用户权限表'
-`
+```
