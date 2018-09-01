@@ -111,11 +111,13 @@
     assertsAccounts: [
         id: <Number ID>,
         name: <String 账户名>,
+        type: <Integer 账户类型>,
         balance: <Integer 账户余额（单位分）>
     ],
     liabilityAccounts: [
         id: <Number ID>,
         name: <String 账户名>,
+        type: <Integer 账户类型>,
         amount: <Integer 当月已使用金额（单位分）>
     ]
   },
@@ -141,6 +143,7 @@
 |参数名|类型|必填|默认值|说明|
 |:---:|:---:|:---:|:---:|---|
 |oldName|String|true|-|原账户名|
+|type|Integer|true|-|账户类型|
 |newName|String|false|-|新账户名称|
 |lineOfCredit|Integer|false|-|信用额度(分)|
 |statementDate|Integer|false|-|出账日期|
@@ -175,6 +178,7 @@
 |type|LiabilityAccountTypeEnum|true|-|账户类型|
 |name|String|true|-|账户名称|
 |lineOfCredit|Integer|true|-|信用额度(分）|
+|amount|Integer|true|-|已负债金额|
 |statementDate|Integer|true|-|出账日|
 |repaymentDate|Integer|true|-|还款日|
 |description|Integer|false|-|账户描述|
