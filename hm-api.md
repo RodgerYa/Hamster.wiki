@@ -1,4 +1,3 @@
-
 ### 用户
 
 #### 新增用户
@@ -111,13 +110,11 @@
     assertsAccounts: [
         id: <Number ID>,
         name: <String 账户名>,
-        type: <Integer 账户类型>,
         balance: <Integer 账户余额（单位分）>
     ],
     liabilityAccounts: [
         id: <Number ID>,
         name: <String 账户名>,
-        type: <Integer 账户类型>,
         amount: <Integer 当月已使用金额（单位分）>
     ]
   },
@@ -143,7 +140,6 @@
 |参数名|类型|必填|默认值|说明|
 |:---:|:---:|:---:|:---:|---|
 |oldName|String|true|-|原账户名|
-|type|Integer|true|-|账户类型|
 |newName|String|false|-|新账户名称|
 |lineOfCredit|Integer|false|-|信用额度(分)|
 |statementDate|Integer|false|-|出账日期|
@@ -178,7 +174,6 @@
 |type|LiabilityAccountTypeEnum|true|-|账户类型|
 |name|String|true|-|账户名称|
 |lineOfCredit|Integer|true|-|信用额度(分）|
-|amount|Integer|true|-|已负债金额|
 |statementDate|Integer|true|-|出账日|
 |repaymentDate|Integer|true|-|还款日|
 |description|Integer|false|-|账户描述|
@@ -334,7 +329,7 @@
 }
 
 ```
-####删除账户
+#### 删除账户
 
 ##### URL
 
@@ -361,3 +356,190 @@
   errMessage: < String 错误信息 >
 }
 ```
+
+#### 新增账单项
+
+> 新增账单项，同步修改相应账户余额，添加操作流水
+
+##### URL
+
+```javascript
+/api/bill/create
+```
+
+##### 方法
+
+- POST
+
+##### 参数
+
+|参数名|类型|必填|默认值|说明|
+|:---:|:---:|:---:|:---:|---|
+|costType|CostTypeEnum|true|-|消费类型|
+|isIncome|Boolean|true|-|是否是收入|
+|fromAssetsAccount|Boolean|true|-|是否是资产账户|
+|amount|Integer|true|-|金额(分）|
+|accountId|Integer|true|-|账户id|
+|note|String|false|-|备注|
+
+##### 返回
+
+```javascript
+{
+  success: true,
+  errCode: < Number 错误码 >,
+  errMessage: < String 错误信息 >
+}
+```
+
+#### 获取账单列表
+> 无筛选条件下，随账单信息一同返回，月账单统计数据【月结余、月收入、月支出】
+
+##### URL
+
+```javascript
+/api/bill/list
+```
+
+##### 方法
+
+- GET
+
+##### 参数
+
+|参数名|类型|必填|默认值|说明|
+|:---:|:---:|:---:|:---:|---|
+|assetsAccount|Boolean|false|-|是否是资产账户|
+|period|AccountPeriodEnum|false|-|帐期|
+|accountId|Boolean|false|-|账户ID|
+|costType|Boolean|false|-|消费类型|
+
+
+##### 返回
+
+```javascript
+{
+  success: true,
+  data: {
+    dailyBill: [{
+        time: <Date 创建时间>,
+        dailyBalance: <Integer 日结余>,
+        dailyIncome: <Integer 日收入>,
+        dailyCost:  <Integer 日支出>,
+        billitems: [{
+            id: <Integer ID>,
+            isIncome: <Boolean 是否是收入>,
+            costType: <costTypeEnum 消费类型>,
+            amount: <Integer 发生金额（分）>
+        }],
+    }],
+    monthlyIncome: <Integer 月累计收入>,
+    monthlyCost: <Integer 月累计支出>,
+    monthlyBalance: <Integer 月结余>
+  }
+}
+```
+
+#### 获取账单项详情
+
+##### URL
+
+```javascript
+/api/bill/{id}
+```
+
+##### 方法
+
+- GET
+
+##### 返回
+
+```javascript
+{
+  success: true,
+  data: {
+    dailyBill: [{
+        time: <Date 创建时间>,
+        dailyBalance: <Integer 日结余>,
+        dailyIncome: <Integer 日收入>,
+        dailyCost:  <Integer 日支出>,
+        billitem: [
+            id: <Integer ID>,
+            userId: <Integer 用户ID>,
+            created: <Date 创建时间>,
+            accountName: <String 账户名称>,
+            isIncome: <Boolean 是否是收入>,
+            costType: <costTypeEnum 消费类型>,
+            amount: <Integer 发生金额（分）>,
+            note: <Optional<String> 备注>
+        ],
+    }],
+    monthlyIncome: <Integer 月累计收入>,
+    monthlyCost: <Integer 月累计支出>,
+    monthlyBalance: <Integer 月结余>
+  }
+}
+```
+
+#### 删除账单项
+
+> 只删除记录，不撤销金额修改的操作
+
+##### URL
+
+```javascript
+/api/bill/{id}
+```
+
+##### 方法
+
+- DELETE
+
+##### 返回
+
+```javascript
+{
+  success: true,
+  errCode: < Number 错误码 >,
+  errMessage: < String 错误信息 >
+}
+```
+
+
+#### 更新账单项
+
+> 同步修改相应账户余额，添加操作流水
+
+##### URL
+
+```javascript
+/api/bill/update
+```
+
+##### 方法
+
+- PATCH
+
+##### 参数
+
+|参数名|类型|必填|默认值|说明|
+|:---:|:---:|:---:|:---:|---|
+|id|Integer|true|-|ID|
+|accountId|Integer|true|-|账户id|
+|isIncome|Boolean|true|-|是否是收入|
+|fromAssetsAccount|Boolean|true|-|是否是资产账户|
+|costType|CostTypeEnum|false|-|消费类型|
+|amount|Integer|false|-|金额(分）|
+|note|String|false|-|备注|
+
+##### 返回
+
+```javascript
+{
+  success: true,
+  errCode: < Number 错误码 >,
+  errMessage: < String 错误信息 >
+}
+```
+
+
